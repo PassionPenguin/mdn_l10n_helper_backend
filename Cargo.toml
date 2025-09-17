@@ -1,0 +1,37 @@
+[package]
+name = "mdn_l10n_helper_backend"
+version = "0.1.0"
+edition = "2024"
+authors = ["PassionPenguin <hoarfroster@outlook.com>"]
+license = "GPL-3.0"
+description = "High-performance Rust backend server for MDN Web Docs localization workflow"
+repository = "https://github.com/PassionPenguin/mdn_l10n_helper_backend"
+homepage = "https://github.com/PassionPenguin/mdn_l10n_helper_backend"
+documentation = "https://github.com/PassionPenguin/mdn_l10n_helper_backend#readme"
+keywords = ["mdn", "localization", "l10n", "translation", "web-docs", "rust", "axum", "git"]
+categories = ["web-programming", "localization", "development-tools"]
+
+[dependencies]
+axum = { version = "0.7", features = ["macros"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "process", "signal"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tower-http = { version = "0.5", features = ["cors", "trace"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+anyhow = "1"
+thiserror = "1"
+async-once-cell = "0.5"
+walkdir = "2"
+regex = "1"
+
+diff = "0.1"
+dotenvy = "0.15"
+
+[build-dependencies]
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "z"
+strip = true
